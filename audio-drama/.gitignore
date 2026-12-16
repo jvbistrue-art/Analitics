@@ -11,6 +11,10 @@ build/
 projects/*/lines/
 projects/*/beds/
 projects/*/output/
+projects/*/soundscape.json
+projects/*/cast.json
+projects/**/*.m4a
+projects/**/*.mp3
 examples/*/lines/
 examples/*/beds/
 examples/*/output/

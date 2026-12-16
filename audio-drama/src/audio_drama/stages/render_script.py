@@ -193,8 +193,8 @@ def run_render_script(
     ensure_dirs(project)
     md_path = project / "script.md"
     json_path = project / "script.json"
-    if md_path.exists() and json_path.exists() and not force:
-        # Sync md from json if json is authoritative
+    # Prefer an existing crafted script (json and/or md) unless --force.
+    if not force and (json_path.exists() or md_path.exists()):
         script = load_script(project)
         return save_script(project, script)
 
