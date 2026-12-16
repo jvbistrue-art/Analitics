@@ -17,7 +17,11 @@ examples/*/output/
 examples/*/soundscape.json
 examples/*/cast.json
 *.m4b
-*.wav
+# Generated project audio (keep curated assets/)
+projects/**/*.wav
+examples/**/lines/*.wav
+examples/**/beds/*.wav
+examples/**/output/*.wav
 .DS_Store
 .pytest_cache/
 .ruff_cache/
