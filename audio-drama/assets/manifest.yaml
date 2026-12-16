@@ -1,0 +1,51 @@
+ambient:
+  - id: rain_street
+    file: ambient/rain_street.wav
+    tags: [rain, street, wet, city]
+    description: Дождливая улица, капли и далекий транспорт
+  - id: forest_wind
+    file: ambient/forest_wind.wav
+    tags: [forest, wind, birds, nature]
+    description: Лес, ветер в кронах
+  - id: room_tone
+    file: ambient/room_tone.wav
+    tags: [room_tone, indoor, quiet]
+    description: Тихий комнатный тон
+  - id: cafe_soft
+    file: ambient/cafe_soft.wav
+    tags: [cafe, crowd_soft, dishes]
+    description: Приглушённое кафе
+  - id: night_quiet
+    file: ambient/night_quiet.wav
+    tags: [night, quiet, dark]
+    description: Ночная тишина
+  - id: sea_waves
+    file: ambient/sea_waves.wav
+    tags: [sea, waves, shore]
+    description: Берег, волны
+
+music:
+  - id: melancholy_ambient
+    file: music/melancholy_ambient.wav
+    tags: [melancholy, ambient, low, rain]
+    description: Меланхоличная атмосферная подложка
+  - id: calm_acoustic
+    file: music/calm_acoustic.wav
+    tags: [calm, acoustic, soft]
+    description: Спокойная акустика
+  - id: dark_tense
+    file: music/dark_tense.wav
+    tags: [dark, tense, night, drone]
+    description: Тёмная напряжённая дронь
+  - id: light_jazz
+    file: music/light_jazz.wav
+    tags: [light, jazz, cafe]
+    description: Лёгкий джазовый фон
+  - id: open_air
+    file: music/open_air.wav
+    tags: [open, air, sea, wide]
+    description: Широкая воздушная подложка
+  - id: neutral_low
+    file: music/neutral_low.wav
+    tags: [neutral, low]
+    description: Нейтральная тихая подложка
