@@ -2,24 +2,73 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from audio_drama.elevenlabs_client import ElevenLabsError, best_matches
 from audio_drama.models import CastSheet, VoiceCastEntry
 from audio_drama.project import require_script
 from audio_drama.script_format import load_script
+from audio_drama.tts_backend import get_backend
+from audio_drama.voice_bank import best_voice, load_voice_bank
 
 
 def run_cast(project: Path, *, dry_run: bool = False) -> CastSheet:
     require_script(project)
     script = load_script(project)
-    entries: list[VoiceCastEntry] = []
+    backend = get_backend()
 
-    for character in script.characters:
+    if backend == "elevenlabs":
+        return _cast_elevenlabs(project, script.chapter_id, script.characters, dry_run=dry_run)
+    return _cast_fish(project, script.chapter_id, script.characters, dry_run=dry_run)
+
+
+def _cast_fish(project: Path, chapter_id: str, characters, *, dry_run: bool) -> CastSheet:
+    samples = load_voice_bank()
+    used: set[str] = set()
+    entries: list[VoiceCastEntry] = []
+    for character in characters:
+        if dry_run:
+            sample, score = best_voice(character.voice_brief, samples, used)
+            entries.append(
+                VoiceCastEntry(
+                    character_id=character.id,
+                    voice_id=sample.id,
+                    voice_name=sample.id,
+                    rationale=f"dry-run fish score={score:.2f}; {sample.description}",
+                    status="pending",
+                )
+            )
+            used.add(sample.id)
+            continue
+        sample, score = best_voice(character.voice_brief, samples, used)
+        used.add(sample.id)
+        entries.append(
+            VoiceCastEntry(
+                character_id=character.id,
+                voice_id=sample.id,
+                voice_name=sample.file.name,
+                rationale=(
+                    f"fish voice-bank score={score:.2f}; {sample.description}; "
+                    f"file={sample.file.name}"
+                ),
+                status="matched",
+            )
+        )
+
+    sheet = CastSheet(chapter_id=chapter_id, entries=entries)
+    (project / "cast.json").write_text(
+        sheet.model_dump_json(indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return sheet
+
+
+def _cast_elevenlabs(project: Path, chapter_id: str, characters, *, dry_run: bool) -> CastSheet:
+    from audio_drama.elevenlabs_client import ElevenLabsError, best_matches
+
+    entries: list[VoiceCastEntry] = []
+    for character in characters:
         if dry_run:
             entries.append(
                 VoiceCastEntry(
                     character_id=character.id,
-                    voice_id=None,
-                    voice_name=None,
                     rationale=f"dry-run: {character.voice_brief[:120]}",
                     status="pending",
                 )
@@ -49,7 +98,9 @@ def run_cast(project: Path, *, dry_run: bool = False) -> CastSheet:
             )
         )
 
-    sheet = CastSheet(chapter_id=script.chapter_id, entries=entries)
-    out = project / "cast.json"
-    out.write_text(sheet.model_dump_json(indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sheet = CastSheet(chapter_id=chapter_id, entries=entries)
+    (project / "cast.json").write_text(
+        sheet.model_dump_json(indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     return sheet

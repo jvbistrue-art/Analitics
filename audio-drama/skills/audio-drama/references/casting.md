@@ -1,9 +1,13 @@
-# Casting with ElevenLabs
+# Casting
+
+## Fish Speech (default, `TTS_BACKEND=fish`)
 
 1. Read each character `voice_brief`.
-2. Run `audio-drama cast -p PROJECT` to write `cast.json`.
-3. Review matches: distinct timbres for roles that share scenes; narrator must differ from all dialogue voices.
-4. Override manually by editing `cast.json` (`voice_id`, `voice_name`, `status: manual`).
-5. Re-run only changed speakers via `audio-drama tts -p PROJECT --line-id ...` after voice changes as needed.
+2. `audio-drama cast -p PROJECT` scores [`assets/voices/manifest.yaml`](../../assets/voices/manifest.yaml) tags/description and assigns unique `voice_id`s when possible.
+3. Review `cast.json`. Swap `voice_id` manually if needed.
+4. Put better reference WAVs in `assets/voices/` (10–30 seconds of clean Russian speech) and keep `transcript` exact.
+5. Fish clones that sample on each `tts` call (inline `references`).
 
-`voice_brief` should mention: gender presentation, age band, pitch/timbre, energy, accent/manner.
+## ElevenLabs (`TTS_BACKEND=elevenlabs`)
+
+Requires `ELEVENLABS_API_KEY`. Matches Voice Library by `voice_brief` text overlap.

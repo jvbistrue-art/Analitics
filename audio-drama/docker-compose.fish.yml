@@ -1,0 +1,31 @@
+# Local Fish Speech API for audio-drama TTS (default backend).
+# Docs: https://speech.fish.audio/install/
+#
+# 1) Download weights once:
+#    pip install -U "huggingface_hub[cli]"
+#    hf download fishaudio/s2-pro --local-dir ./fish-checkpoints/s2-pro
+#    # optional Drama 3 (needs ~48GB VRAM FP8):
+#    # hf download fishaudio/drama-3 --local-dir ./fish-checkpoints/drama-3
+#
+# 2) Start S2-Pro (24GB+ NVIDIA recommended; CPU image exists but slow):
+#    docker compose -f docker-compose.fish.yml up
+#
+# 3) Health: curl http://127.0.0.1:8080/v1/health
+# 4) Pipeline: TTS_BACKEND=fish FISH_SPEECH_URL=http://127.0.0.1:8080 audio-drama tts -p …
+
+services:
+  fish-speech:
+    image: fishaudio/fish-speech:server-cuda
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./fish-checkpoints:/app/checkpoints
+      - ./assets/voices:/app/references:ro
+    environment:
+      LLAMA_CHECKPOINT_PATH: checkpoints/s2-pro
+      DECODER_CHECKPOINT_PATH: checkpoints/s2-pro/codec.pth
+      # For Drama 3 instead:
+      # LLAMA_CHECKPOINT_PATH: checkpoints/drama-3
+      # DEVICE: cuda:0
+    gpus: all
+    restart: unless-stopped

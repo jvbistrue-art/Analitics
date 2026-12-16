@@ -1,0 +1,46 @@
+# Local voice bank for Fish Speech casting (reference clips for cloning).
+# Replace espeak placeholders with 10–30s real Russian speech for production quality.
+# transcript = exact words spoken in the WAV (helps Fish pronunciation).
+
+voices:
+  - id: narrator_male
+    file: narrator_male.wav
+    transcript: "Давным давно на окраине большого южного города жили ямщики казенные и вольные."
+    tags: [male, adult, narrator, baritone, calm, literary]
+    description: Спокойный мужской рассказчик, средний-низкий тембр
+
+  - id: young_female
+    file: young_female.wav
+    transcript: "Ну ты болван я тебе дам как смеешь кормить собаку."
+    tags: [female, young, bright, street, playful]
+    description: Молодая женщина, живой светлый голос
+
+  - id: older_female
+    file: older_female.wav
+    transcript: "Так как же Фома Фомич это же дело выеденного яйца не стоит."
+    tags: [female, older, soft, ingratiating, hostess]
+    description: Возрастная хозяйка, сладковатая подача
+
+  - id: old_male_soft
+    file: old_male_soft.wav
+    transcript: "Оне совершеннолетние оне дали расписку что по доброй воле."
+    tags: [male, old, soft, meek, quiet]
+    description: Тихий пожилой мужчина
+
+  - id: stern_female_low
+    file: stern_female_low.wav
+    transcript: "Ей богу она здесь как за родную дочь не канцай."
+    tags: [female, adult, low, stern, cold, bass]
+    description: Низкий строгий женский голос
+
+  - id: chatty_female
+    file: chatty_female.wav
+    transcript: "А вот у нас был третьего дня случай пришел один гость толстый человек."
+    tags: [female, young, high, chatty, eager]
+    description: Вертлявый высокий женский голос
+
+  - id: male_baritone
+    file: male_baritone.wav
+    transcript: "Подумайте сами мадам Шойбес что я могу поделать в моем околотке."
+    tags: [male, adult, baritone, slow, cynical, authority]
+    description: Уверенный мужской баритон, медленная речь

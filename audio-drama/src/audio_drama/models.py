@@ -32,7 +32,9 @@ class SceneSound(BaseModel):
 class Line(BaseModel):
     id: str
     speaker: str = Field(description="Character id; narrator for author text")
-    text: str = Field(description="Spoken text; may include ElevenLabs tags like [laughs]")
+    text: str = Field(
+        description="Spoken text; may include Fish tags like [laughing] / [whisper]"
+    )
     emotion: str = Field(default="neutral", description="Acting emotion label")
     direction: str = Field(default="", description="Stage direction not spoken aloud")
     sfx: list[str] = Field(

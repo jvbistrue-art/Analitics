@@ -8,6 +8,7 @@ build/
 .env
 .env.*
 !.env.example
+fish-checkpoints/
 projects/*/lines/
 projects/*/beds/
 projects/*/output/

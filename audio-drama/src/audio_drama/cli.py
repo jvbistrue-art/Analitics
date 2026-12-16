@@ -76,11 +76,16 @@ def cast(
     project: Path = typer.Option(..., "--project", "-p"),
     dry_run: bool = typer.Option(False, "--dry-run"),
 ) -> None:
-    """Match ElevenLabs voices to character voice_brief entries."""
+    """Match voices to character voice_brief (Fish voice bank or ElevenLabs)."""
     proj = resolve_project(project)
     _load_dotenv(proj)
+    from audio_drama.tts_backend import get_backend
+
     sheet = run_cast(proj, dry_run=dry_run)
-    print(f"[green]cast[/green]: {proj / 'cast.json'} ({len(sheet.entries)} voices)")
+    print(
+        f"[green]cast[/green]: {proj / 'cast.json'} "
+        f"({len(sheet.entries)} voices, backend={get_backend()})"
+    )
 
 
 @app.command()
@@ -89,11 +94,13 @@ def tts(
     line_id: Optional[str] = typer.Option(None, "--line-id"),
     dry_run: bool = typer.Option(False, "--dry-run"),
 ) -> None:
-    """Synthesize line audio with ElevenLabs (requires cast.json)."""
+    """Synthesize line audio (Fish Speech local server by default)."""
     proj = resolve_project(project)
     _load_dotenv(proj)
+    from audio_drama.tts_backend import get_backend
+
     files = run_tts(proj, line_id=line_id, dry_run=dry_run)
-    print(f"[green]tts[/green]: {len(files)} file(s)")
+    print(f"[green]tts[/green]: {len(files)} file(s), backend={get_backend()}")
 
 
 @app.command()
@@ -123,6 +130,16 @@ def status(
 ) -> None:
     """Show which pipeline artifacts exist."""
     proj = resolve_project(project)
+    _load_dotenv(proj)
+    from audio_drama.fish_client import healthcheck
+    from audio_drama.tts_backend import get_backend
+
+    backend = get_backend()
+    print(f"TTS_BACKEND={backend}")
+    if backend == "fish":
+        ok = healthcheck()
+        mark = "[green]OK[/green]" if ok else "[red]DOWN[/red]"
+        print(f"{mark}  fish server ({os.getenv('FISH_SPEECH_URL', 'http://127.0.0.1:8080')})")
     checks = [
         "source",
         "script.md",
