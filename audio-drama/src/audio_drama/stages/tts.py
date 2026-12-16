@@ -108,6 +108,14 @@ def run_tts(
                         output_path=out,
                         audio_format="mp3",
                     )
+                elif backend == "espeak":
+                    from audio_drama.espeak_client import text_to_speech
+
+                    text_to_speech(
+                        text=spoken,
+                        voice_id=entry.voice_id,
+                        output_path=out,
+                    )
                 else:
                     from audio_drama.elevenlabs_client import model_for_role, text_to_speech
 

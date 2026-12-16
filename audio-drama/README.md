@@ -42,6 +42,8 @@ audio-drama mix -p projects/kuprin-yama
 
 Для более «сценичных» эмоций можно грузить **Drama 3** (см. комментарии в `docker-compose.fish.yml`, нужно много VRAM).
 
+Smoke-тест без GPU (робот-голос, но весь пайплайн): `TTS_BACKEND=espeak`.
+
 Опциональный облачный бэкенд: `TTS_BACKEND=elevenlabs` + `ELEVENLABS_API_KEY`.
 
 ### Только сценарий (без GPU)

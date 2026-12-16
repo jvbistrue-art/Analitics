@@ -34,12 +34,20 @@ def _duration_ms(path: Path) -> int:
 
 
 def _concat_speech(files: list[Path], out: Path) -> None:
-    list_file = out.with_suffix(".txt")
+    """Concatenate audio files, re-encoding to a stable format for the extension."""
+    list_file = out.parent / f"{out.stem}.concat.txt"
     list_file.write_text(
         "".join(f"file '{f.resolve()}'\n" for f in files),
         encoding="utf-8",
     )
-    subprocess.run(
+    suffix = out.suffix.lower()
+    if suffix == ".mp3":
+        codec_args = ["-c:a", "libmp3lame", "-q:a", "4"]
+    elif suffix in {".m4a", ".aac"}:
+        codec_args = ["-c:a", "aac", "-b:a", "192k"]
+    else:
+        codec_args = ["-c:a", "pcm_s16le"]
+    proc = subprocess.run(
         [
             "ffmpeg",
             "-y",
@@ -49,13 +57,14 @@ def _concat_speech(files: list[Path], out: Path) -> None:
             "0",
             "-i",
             str(list_file),
-            "-c",
-            "copy",
+            *codec_args,
             str(out),
         ],
-        check=True,
         capture_output=True,
+        text=True,
     )
+    if proc.returncode != 0:
+        raise RuntimeError(f"ffmpeg concat failed: {proc.stderr[-800:]}")
 
 
 def _mix_with_beds(
@@ -158,23 +167,7 @@ def run_mix(project: Path) -> MixManifest:
     if len(scene_files) == 1:
         shutil.copy2(scene_files[0], final)
     else:
-        _concat_speech(scene_files, final.with_suffix(".mp3"))
-        # remux to m4a
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-i",
-                str(final.with_suffix(".mp3")),
-                "-c:a",
-                "aac",
-                "-b:a",
-                "192k",
-                str(final),
-            ],
-            check=True,
-            capture_output=True,
-        )
+        _concat_speech(scene_files, final)
 
     # Chapter markers sidecar (players that support ffmetadata can use it later)
     chapters_path = output_dir / "chapters.json"

@@ -16,6 +16,7 @@ def run_cast(project: Path, *, dry_run: bool = False) -> CastSheet:
 
     if backend == "elevenlabs":
         return _cast_elevenlabs(project, script.chapter_id, script.characters, dry_run=dry_run)
+    # fish and espeak share the local voice bank
     return _cast_fish(project, script.chapter_id, script.characters, dry_run=dry_run)
 
 
